@@ -1,0 +1,52 @@
+erDiagram
+    PROJECTS ||--o{ ENTRIES : "has"
+    ENTRIES ||--o{ STATUS_HISTORY : "transitions"
+    ENTRIES }o--o{ TAGS : "tagged_with"
+    PROJECTS }o--o{ TAGS : "tagged_with"
+
+    PROJECTS {
+        int id PK
+        string slug UK
+        string name
+        string description
+        string lifecycle_status "in_progress | completed | archived"
+        bool is_public "default false"
+        datetime created_at
+        datetime updated_at
+    }
+
+    ENTRIES {
+        int id PK
+        int project_id FK
+        string type "troubleshooting | learning_note | core_tech"
+        string title
+        text body_md
+        string status "nullable: troubleshooting only"
+        bool is_public "default false"
+        datetime created_at
+        datetime updated_at
+    }
+
+    STATUS_HISTORY {
+        int id PK
+        int entry_id FK
+        string from_status
+        string to_status
+        string note
+        datetime changed_at
+    }
+
+    TAGS {
+        int id PK
+        string name UK
+    }
+
+    ENTRY_TAGS {
+int entry_id PK_FK
+        int tag_id PK_FK
+}
+
+PROJECT_TAGS {
+int project_id PK_FK
+int tag_id PK_FK
+}

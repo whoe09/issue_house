@@ -67,14 +67,14 @@
 목표: 무엇을 만들고 무엇을 지킬지 먼저 정한다.
 
 - [x] 0.1 Go 툴체인 설치, 에디터 설정, `git init`, `.gitignore`
-- [ ] 0.2 비밀정보 유출 방지: gitleaks pre-commit 훅 (공개 저장소 전제)
-- [ ] 0.3 도메인 모델 설계: Project, Entry, StatusHistory, Tag의 ERD를 직접 그린다
+- [x] 0.2 비밀정보 유출 방지: gitleaks pre-commit 훅 (공개 저장소 전제)
+- [x] 0.3 도메인 모델 설계: Project, Entry, StatusHistory, Tag의 ERD를 직접 그린다
     - Entry 유형 3종: 트러블슈팅, 학습 노트, 핵심기술
     - Project 생애주기: 진행중, 완료, 보관
-- [ ] 0.4 트러블슈팅 상태 흐름 정의: Backlog → Todo → In Progress → Resolved → Closed, 허용 전이 표 (다른 유형에는 상태 흐름을 두지 않는다)
-- [ ] 0.5 공통 Markdown 기록 형식 정의: frontmatter 항목과 본문 구조. 정한 즉시 진행 중인 모든 프로젝트 폴더에 적용한다
-- [ ] 0.6 위협 모델 초안(STRIDE): 자산, 신뢰 경계, 공격자 가정
-- [ ] 0.7 첫 ADR 작성: 왜 Go인가, 왜 SQLite인가
+- [x] 0.4 트러블슈팅 상태 흐름 정의: Backlog → Todo → In Progress → Resolved → Closed, 허용 전이 표 (다른 유형에는 상태 흐름을 두지 않는다)
+- [x] 0.5 공통 Markdown 기록 형식 정의: frontmatter 항목과 본문 구조. 정한 즉시 진행 중인 모든 프로젝트 폴더에 적용한다
+- [x] 0.6 위협 모델 초안(STRIDE): 자산, 신뢰 경계, 공격자 가정
+- [x] 0.7 첫 ADR 작성: 왜 Go인가, 왜 SQLite인가
 
 ## Phase 1. Go 웹 서버 골격
 
