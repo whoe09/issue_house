@@ -2,10 +2,11 @@ package server
 
 import (
 	"fmt"
+	"log/slog"
 	"net/http"
 )
 
-func NewHandler() http.Handler {
+func NewHandler(logger *slog.Logger) http.Handler {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
@@ -25,6 +26,21 @@ func NewHandler() http.Handler {
 		id := r.PathValue("id")
 		fmt.Fprintf(w, "project detail: %s\n", id)
 	})
-
-	return mux
+	/*
+			흐름도
+			[클라이언트 요청:GET /panic-test]
+		1. requestIDMiddleware 진입
+			- 랜덤 ID 생성+X-Request-ID 헤더세팅+Context에 저장
+		2. loggingMiddleware 진입
+			- 시각,statusRecorder 생성
+		3. recoverMiddleware 진입
+			- defer recover() 설치
+		4. mux (실제 핸들러 실행)
+			- panic("simulated panic") 발생
+		5. recoverMiddleware 탈출 (defer 실행)
+		6. loggingMiddleware 탈출
+		7. requestIDMiddleware 탈출
+			[클라이언트 응답: HTTP 500 + X-Request-ID 헤더]
+	*/
+	return requestIDMiddleware(loggingMiddleware(recoverMiddleware(mux, logger), logger))
 }

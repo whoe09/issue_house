@@ -83,8 +83,8 @@
 - [x] 1.1 `go mod init`, 가장 작은 HTTP 서버
 - [x] 1.2 라우팅: `ServeMux`의 메서드·경로 패턴, 핸들러 인터페이스
 - [x] 1.3 디렉터리 구조: `cmd/`, `internal/`의 의미와 의존 방향
-- [ ] 1.4 미들웨어 개념: 요청 로깅, 패닉 복구, 요청 ID
-- [ ] 1.5 설정(환경변수)과 구조화 로깅(`slog`)
+- [x] 1.4 미들웨어 개념: 요청 로깅, 패닉 복구, 요청 ID
+- [x] 1.5 설정(환경변수)과 구조화 로깅(`slog`)
 - [ ] 1.6 타임아웃과 graceful shutdown (slowloris 방어 개념 포함)
 - [ ] 1.7 `/healthz`와 첫 테스트(`httptest`)
 - [ ] 1.8 Makefile, golangci-lint
