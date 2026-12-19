@@ -85,8 +85,8 @@
 - [x] 1.3 디렉터리 구조: `cmd/`, `internal/`의 의미와 의존 방향
 - [x] 1.4 미들웨어 개념: 요청 로깅, 패닉 복구, 요청 ID
 - [x] 1.5 설정(환경변수)과 구조화 로깅(`slog`)
-- [ ] 1.6 타임아웃과 graceful shutdown (slowloris 방어 개념 포함)
-- [ ] 1.7 `/healthz`와 첫 테스트(`httptest`)
+- [x] 1.6 타임아웃과 graceful shutdown (slowloris 방어 개념 포함)
+- [x] 1.7 `/healthz`와 첫 테스트(`httptest`)
 - [ ] 1.8 Makefile, golangci-lint
 
 ## Phase 2. 데이터 계층
