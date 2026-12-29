@@ -10,21 +10,25 @@ func NewHandler(logger *slog.Logger) http.Handler {
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprint(w, "issue_house server is running\n")
+		_, _ = fmt.Fprint(w, "issue_house server is running\n")
 	})
 
 	mux.HandleFunc("GET /projects", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprint(w, "list of projects\n")
+		_, _ = fmt.Fprint(w, "list of projects\n")
 	})
 
 	mux.HandleFunc("POST /projects", func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusCreated)
-		fmt.Fprint(w, "project created\n")
+		_, _ = fmt.Fprint(w, "project created\n")
 	})
 
 	mux.HandleFunc("GET /projects/{id}", func(w http.ResponseWriter, r *http.Request) {
 		id := r.PathValue("id")
-		fmt.Fprintf(w, "project detail: %s\n", id)
+		_, _ = fmt.Fprintf(w, "project detail: %s\n", id)
+	})
+	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		_, _ = fmt.Fprint(w, "ok\n")
 	})
 	/*
 			흐름도

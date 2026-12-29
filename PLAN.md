@@ -87,7 +87,7 @@
 - [x] 1.5 설정(환경변수)과 구조화 로깅(`slog`)
 - [x] 1.6 타임아웃과 graceful shutdown (slowloris 방어 개념 포함)
 - [x] 1.7 `/healthz`와 첫 테스트(`httptest`)
-- [ ] 1.8 Makefile, golangci-lint
+- [x] 1.8 Makefile, golangci-lint
 
 ## Phase 2. 데이터 계층
 

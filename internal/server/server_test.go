@@ -69,6 +69,12 @@ func TestNewHandler(t *testing.T) {
 			path:       "/non-exist",
 			wantStatus: http.StatusNotFound,
 		},
+		{
+			name:       "healthz 확인",
+			method:     http.MethodGet,
+			path:       "/healthz",
+			wantStatus: http.StatusOK,
+		},
 	}
 
 	for _, tc := range tests {

@@ -70,7 +70,7 @@ type statusRecorder struct {
 	status int
 }
 
-func (r *statusRecorder) writeHeader(code int) {
+func (r *statusRecorder) WriteHeader(code int) {
 	r.status = code
 	r.ResponseWriter.WriteHeader(code)
 }
